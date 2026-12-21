@@ -76,13 +76,26 @@ const FORM_CONFIG = {
 };
 ```
 
-## Free Static Deployment
+## Live Site & Free Hosting
 
-Deploy this repository directly with **no build command** and output directory `.` (root):
+- **Live URL (GitHub Pages):** https://williamcramerr.github.io/proglaze-tub-and-tile/
+- **Vercel / Cloudflare Pages / Netlify:** Import `williamcramerr/proglaze-tub-and-tile` directly with **no build command** and output directory `/` (root). A ready-to-use `vercel.json` is included with immutable caching headers for `/assets/*`.
 
-- **Cloudflare Pages:** Connect `williamcramerr/proglaze-tub-and-tile` (Build command: *(empty)*, Output directory: `/`).
-- **Netlify:** Connect the repo (Publish directory: `.`).
-- **Vercel:** Import the repo (Framework Preset: `Other`, Output Directory: `.`).
-- **GitHub Pages:** Settings → Pages → Deploy from `main` branch (`/ (root)`).
+> **Moving to a custom domain later?** Replace `https://williamcramerr.github.io/proglaze-tub-and-tile/` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, and `sitemap.xml`, then regenerate your QR codes with one command:
+>
+> ```bash
+> python3 scripts/generate_qr.py https://your-custom-domain.com
+> ```
 
-> **Tip:** Once deployed to your final domain (for example `https://proglazetubandtile.com`), update the `og:image` and `twitter:image` meta tags in `index.html` to use the full `https://...` URL so iMessage, SMS, and WhatsApp always show the preview image.
+## Print-Ready QR Codes (Permanent, Zero Subscription)
+
+Located in `assets/qr/`:
+- `proglaze-qr-teal.svg` — Scalable vector QR code in ProGlaze Deep Ocean Teal (`#0D7377`)
+- `proglaze-qr-bw.svg` — High-contrast black & white vector QR code
+- `proglaze-qr-teal-2000px.png` — 2000×2000 (300 DPI) print-ready PNG
+- `proglaze-qr-print-card.png` — Branded bilingual flyer/magnet graphic with logo, QR code, and `(915) 240-1612`
+
+## Adding a Draggable Before & After Slider Pair
+
+1. Take a **Before** and **After** photo from the same standing angle and save them to `assets/gallery/job-3-before.webp` and `assets/gallery/job-3-after.webp`.
+2. Open `index.html`, find `OPTIONAL DRAGGABLE BEFORE & AFTER SLIDER CARD` inside `#gallery`, and uncomment the `<article>` block. Touch dragging, mouse wiping, keyboard arrows, and EN/ES `Before`/`After` badges work automatically.

@@ -304,9 +304,12 @@ const TRANSLATIONS = {
     smsPlaceholderPhone: '[Your Phone]',
 
     // Footer & vCard
+    footerArea: 'Serving El Paso & Surrounding Areas · Free Estimates',
     footerSaveContact: 'Save Contact (vCard)',
     footerSavedFeedback: 'Contact card downloaded!',
     footerCopyright: 'ProGlaze Tub & Tile. All rights reserved.',
+    galleryBefore: 'Before',
+    galleryAfter: 'After',
 
     // Sticky Mobile Dock
     stickyCall: 'Call (915) 240-1612',
@@ -428,9 +431,12 @@ const TRANSLATIONS = {
     smsPlaceholderPhone: '[Tu Teléfono]',
 
     // Footer & vCard
+    footerArea: 'Sirviendo a El Paso y Alrededores · Presupuestos Gratis',
     footerSaveContact: 'Guardar Contacto (vCard)',
     footerSavedFeedback: '¡Contacto descargado!',
     footerCopyright: 'ProGlaze Tub & Tile. Todos los derechos reservados.',
+    galleryBefore: 'Antes',
+    galleryAfter: 'Después',
 
     // Sticky Mobile Dock
     stickyCall: 'Llamar (915) 240-1612',
@@ -1079,6 +1085,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const finish = btn.getAttribute('data-quote-finish') || 'white';
       applyQuotePreset(services, finish);
     });
+  });
+
+  // Interactive Draggable Before & After Sliders (auto-activates when any [data-ba-slider] card is uncommented)
+  document.querySelectorAll('[data-ba-slider]').forEach((slider) => {
+    const range = slider.querySelector('.ba-range');
+    if (!range) return;
+    const sync = () => slider.style.setProperty('--ba-pos', `${range.value}%`);
+    range.addEventListener('input', sync);
+    range.addEventListener('change', sync);
+    sync();
   });
 
   // Liquid Glass pointer sheen + scroll reveal
