@@ -251,12 +251,18 @@ const TRANSLATIONS = {
     galleryDesc:
       'Actual tubs, tile walls, countertops, and sinks restored to a bright, mirror-smooth gloss. Tap any photo to inspect up close.',
     workBadgeGlossWhite: 'Finished Work · High-Gloss White',
+    workBaTitle: 'Bathtub Restoration — Before & After',
+    workBaDesc:
+      'Slide left or right to see a worn, patched tub transformed into a smooth, factory-gloss white finish in place.',
     work1Title: 'Bathtub & Tile Wall Surround',
     work1Desc:
       'Full tub, ceramic tile walls, and built-in soap dish spray-refinished in bright, seamless high-gloss white.',
     work2Title: 'Vanity Countertop & Integrated Sink',
     work2Desc:
       'Seamless vanity countertop, backsplash, and oval basin restored to a crisp, mirror-smooth porcelain look without removing cabinets.',
+    work3Title: 'Double-Basin Kitchen Sink',
+    work3Desc:
+      'Worn double-bowl kitchen sink restored to a bright, smooth, easy-to-clean glossy white porcelain finish right in place.',
     workInspectBtn: 'Inspect Finish',
     workQuoteSimilarBtn: 'Quote Similar',
 
@@ -376,12 +382,18 @@ const TRANSLATIONS = {
     galleryDesc:
       'Tinas, azulejos, cubiertas y lavabos reales renovados con brillo liso tipo espejo. Toca cualquier foto para verla de cerca.',
     workBadgeGlossWhite: 'Trabajo Terminado · Blanco Brillante',
+    workBaTitle: 'Restauración de Tina — Antes y Después',
+    workBaDesc:
+      'Desliza hacia los lados para ver una tina desgastada y resanada transformada en un acabado blanco brillante tipo fábrica.',
     work1Title: 'Tina y Paredes de Azulejo',
     work1Desc:
       'Tina completa, paredes de azulejo y jabonera empotrada renovadas en blanco brillante uniforme.',
     work2Title: 'Cubierta de Baño y Lavabo Integrado',
     work2Desc:
       'Cubierta, zoclo y lavabo ovalado renovados con acabado liso tipo porcelana sin quitar tus gabinetes.',
+    work3Title: 'Tarja Doble de Cocina',
+    work3Desc:
+      'Tarja doble desgastada renovada en su lugar con un acabado blanco brillante, liso y muy fácil de limpiar.',
     workInspectBtn: 'Ver Acabado',
     workQuoteSimilarBtn: 'Cotizar Algo Similar',
 
@@ -989,6 +1001,12 @@ document.addEventListener('DOMContentLoaded', () => {
       titleKey: 'work2Title',
       descKey: 'work2Desc',
       services: ['countertops', 'sinks'],
+      finish: 'white',
+    },
+    {
+      titleKey: 'work3Title',
+      descKey: 'work3Desc',
+      services: ['sinks', 'fiberglass-porcelain'],
       finish: 'white',
     },
   ];
