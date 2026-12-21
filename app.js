@@ -249,8 +249,16 @@ const TRANSLATIONS = {
     galleryEyebrow: 'Recent Work',
     galleryTitle: 'Real ProGlaze Results',
     galleryDesc:
-      'Actual tubs, tile walls, countertops, and sinks restored to a bright, mirror-smooth gloss. Tap any photo to inspect up close.',
+      'Actual tubs, tile walls, countertops, and sinks restored to a bright, mirror-smooth gloss. Drag Before & After sliders or tap any photo to inspect.',
+    filterAll: 'All Work',
+    filterBa: 'Before & After',
+    filterTubsTile: 'Tubs & Tile',
+    filterCountertops: 'Countertops',
+    filterSinks: 'Sinks',
     workBadgeGlossWhite: 'Finished Work · High-Gloss White',
+    workBa2Title: 'Tub & Tile Surround — Before & After',
+    workBa2Desc:
+      'Slide to compare dated beige tile and a worn tub transformed into a crisp, seamless high-gloss white surround.',
     workBaTitle: 'Bathtub Restoration — Before & After',
     workBaDesc:
       'Slide left or right to see a worn, patched tub transformed into a smooth, factory-gloss white finish in place.',
@@ -263,6 +271,18 @@ const TRANSLATIONS = {
     work3Title: 'Double-Basin Kitchen Sink',
     work3Desc:
       'Worn double-bowl kitchen sink restored to a bright, smooth, easy-to-clean glossy white porcelain finish right in place.',
+    work4Title: 'Kitchen Countertop & Backsplash',
+    work4Desc:
+      'Dated kitchen counter and backsplash renewed in a clean, bright mirror-gloss white finish without replacing cabinets.',
+    work5Title: 'Breakfast Bar & Pass-Through',
+    work5Desc:
+      'Matching mirror-gloss spray finish across the serving bar and main kitchen counter for a cohesive, bright kitchen refresh.',
+    work6Title: 'Compact Vanity & Drop-In Sink',
+    work6Desc:
+      'Clean white gloss finish uniting the countertop, backsplash, and oval drop-in sink for an instant guest-bath upgrade.',
+    work7Title: 'Tile-In Porcelain Sink',
+    work7Desc:
+      'Built-in vintage porcelain basin restored to bright mirror-gloss white while keeping the surrounding original tile intact.',
     workInspectBtn: 'Inspect Finish',
     workQuoteSimilarBtn: 'Quote Similar',
 
@@ -380,8 +400,16 @@ const TRANSLATIONS = {
     galleryEyebrow: 'Trabajos Recientes',
     galleryTitle: 'Resultados Reales ProGlaze',
     galleryDesc:
-      'Tinas, azulejos, cubiertas y lavabos reales renovados con brillo liso tipo espejo. Toca cualquier foto para verla de cerca.',
+      'Tinas, azulejos, cubiertas y lavabos reales renovados con brillo liso tipo espejo. Desliza los controles de Antes y Después o toca cualquier foto.',
+    filterAll: 'Todos',
+    filterBa: 'Antes y Después',
+    filterTubsTile: 'Tinas y Azulejos',
+    filterCountertops: 'Cubiertas',
+    filterSinks: 'Lavabos y Tarjas',
     workBadgeGlossWhite: 'Trabajo Terminado · Blanco Brillante',
+    workBa2Title: 'Tina y Paredes de Azulejo — Antes y Después',
+    workBa2Desc:
+      'Desliza para ver cómo un azulejo beige desgastado y una tina opaca se transforman en blanco brillante uniforme.',
     workBaTitle: 'Restauración de Tina — Antes y Después',
     workBaDesc:
       'Desliza hacia los lados para ver una tina desgastada y resanada transformada en un acabado blanco brillante tipo fábrica.',
@@ -394,6 +422,18 @@ const TRANSLATIONS = {
     work3Title: 'Tarja Doble de Cocina',
     work3Desc:
       'Tarja doble desgastada renovada en su lugar con un acabado blanco brillante, liso y muy fácil de limpiar.',
+    work4Title: 'Cubierta de Cocina y Zoclo',
+    work4Desc:
+      'Cubierta de cocina renovada con un acabado blanco brillante tipo espejo sin cambiar tus gabinetes actuales.',
+    work5Title: 'Barra Desayunadora de Cocina',
+    work5Desc:
+      'Acabado blanco brillante uniforme en la barra desayunadora y cubierta principal para darle nueva vida a toda la cocina.',
+    work6Title: 'Tocador Compacto y Lavabo',
+    work6Desc:
+      'Acabado blanco brillante que unifica la cubierta, el zoclo y el lavabo ovalado para un baño renovado al instante.',
+    work7Title: 'Lavabo Empotrado en Azulejo',
+    work7Desc:
+      'Lavabo clásico de porcelana restaurado en blanco brillante tipo espejo sin dañar el azulejo original que lo rodea.',
     workInspectBtn: 'Ver Acabado',
     workQuoteSimilarBtn: 'Cotizar Algo Similar',
 
@@ -989,12 +1029,48 @@ document.addEventListener('DOMContentLoaded', () => {
   // vCard download
   document.getElementById('save-vcard-btn')?.addEventListener('click', downloadVCard);
 
-  // Real Work Gallery Lightbox & Quote Similar
+  // Interactive Portfolio Category Filter Tabs
+  const galleryGrid = document.getElementById('gallery-grid');
+  document.querySelectorAll('[data-gallery-filter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const filter = pill.getAttribute('data-gallery-filter') || 'all';
+      document.querySelectorAll('[data-gallery-filter]').forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
+
+      let visibleCount = 0;
+      document.querySelectorAll('#gallery-grid .work-card').forEach((card) => {
+        const cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+        const show = filter === 'all' || cats.includes(filter);
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+      if (galleryGrid) {
+        galleryGrid.classList.toggle('is-two-up', visibleCount === 2);
+      }
+    });
+  });
+
+  // Real Work Gallery Lightbox & Quote Similar (matches data-lightbox-index 0..6)
   const GALLERY_ITEMS = [
     {
       titleKey: 'work1Title',
       descKey: 'work1Desc',
       services: ['bathtubs', 'tile-walls'],
+      finish: 'white',
+    },
+    {
+      titleKey: 'work4Title',
+      descKey: 'work4Desc',
+      services: ['countertops'],
+      finish: 'white',
+    },
+    {
+      titleKey: 'work5Title',
+      descKey: 'work5Desc',
+      services: ['countertops'],
       finish: 'white',
     },
     {
@@ -1004,8 +1080,20 @@ document.addEventListener('DOMContentLoaded', () => {
       finish: 'white',
     },
     {
+      titleKey: 'work6Title',
+      descKey: 'work6Desc',
+      services: ['countertops', 'sinks'],
+      finish: 'white',
+    },
+    {
       titleKey: 'work3Title',
       descKey: 'work3Desc',
+      services: ['sinks', 'fiberglass-porcelain'],
+      finish: 'white',
+    },
+    {
+      titleKey: 'work7Title',
+      descKey: 'work7Desc',
       services: ['sinks', 'fiberglass-porcelain'],
       finish: 'white',
     },

@@ -480,9 +480,80 @@
           </p>
         </div>
 
-        <div class="gallery-grid reveal">
-          <!-- Real Job 1: Interactive Draggable Before & After Curved-Apron Bathtub -->
-          <article class="work-card liquid-glass glass-glint">
+        <!-- Interactive Liquid Glass Category Filters -->
+        <div class="gallery-filters reveal" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-gallery-filter="all" data-i18n="filterAll">All Work</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-gallery-filter="before-after" data-i18n="filterBa">Before &amp; After</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-gallery-filter="tubs-tile" data-i18n="filterTubsTile">Tubs &amp; Tile</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-gallery-filter="countertops" data-i18n="filterCountertops">Countertops</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-gallery-filter="sinks" data-i18n="filterSinks">Sinks</button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid reveal">
+          <!-- 1. LIVE BEFORE & AFTER SLIDER: Beige Tile & Tub -> Mirror-Gloss White -->
+          <article class="work-card liquid-glass glass-glint" data-categories="before-after tubs-tile">
+            <div class="ba-slider" data-ba-slider>
+              <img
+                class="ba-img"
+                src="./assets/gallery/tub-tile-ba-after.webp"
+                alt="Freshly refinished glossy white bathtub and ceramic tile surround after ProGlaze"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="ba-before-wrap">
+                <img
+                  class="ba-img"
+                  src="./assets/gallery/tub-tile-ba-before.webp"
+                  alt="Dated beige tile surround and dull tub before ProGlaze refinishing"
+                  width="1400"
+                  height="1050"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="ba-label ba-label-before" data-i18n="galleryBefore">Before</span>
+              <span class="ba-label ba-label-after" data-i18n="galleryAfter">After</span>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17"/>
+                  <polyline points="16 7 21 12 16 17"/>
+                </svg>
+              </div>
+              <input
+                type="range"
+                id="ba-slider-tub-tile"
+                class="ba-range"
+                min="5"
+                max="95"
+                value="50"
+                aria-label="Drag to compare tub and tile surround before and after refinishing"
+              />
+            </div>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="workBa2Title">Tub &amp; Tile Surround — Before &amp; After</h3>
+              <p class="work-desc" data-i18n="workBa2Desc">
+                Slide to compare dated beige tile and a worn tub transformed into a crisp, seamless high-gloss white surround.
+              </p>
+              <div class="work-actions">
+                <button
+                  type="button"
+                  id="gallery-quote-ba-tub-tile"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="bathtubs,tile-walls"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. LIVE BEFORE & AFTER SLIDER: Curved-Apron Bathtub Restoration -->
+          <article class="work-card liquid-glass glass-glint" data-categories="before-after tubs-tile">
             <div class="ba-slider" data-ba-slider>
               <img
                 class="ba-img"
@@ -543,8 +614,8 @@
             </div>
           </article>
 
-          <!-- Real Job 2: Tub & Tile Wall Surround -->
-          <article class="work-card liquid-glass glass-glint">
+          <!-- 3. Lightbox 0: Window Shower & Tile Wall Surround -->
+          <article class="work-card liquid-glass glass-glint" data-categories="tubs-tile">
             <button
               type="button"
               class="work-photo-btn"
@@ -592,12 +663,108 @@
             </div>
           </article>
 
-          <!-- Real Job 3: Vanity Countertop & Integrated Sink -->
-          <article class="work-card liquid-glass glass-glint">
+          <!-- 4. Lightbox 1: Kitchen Countertop & Backsplash -->
+          <article class="work-card liquid-glass glass-glint" data-categories="countertops">
             <button
               type="button"
               class="work-photo-btn"
               data-lightbox-index="1"
+              aria-label="Inspect Kitchen Countertop and Backsplash photo"
+            >
+              <img
+                src="./assets/gallery/kitchen-countertop.webp"
+                alt="Freshly refinished glossy white kitchen countertop and backsplash around stainless sink"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work4Title">Kitchen Countertop &amp; Backsplash</h3>
+              <p class="work-desc" data-i18n="work4Desc">
+                Dated kitchen counter and backsplash renewed in a clean, bright mirror-gloss white finish without replacing cabinets.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="1">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="countertops"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Lightbox 2: Breakfast Bar & Pass-Through Countertop -->
+          <article class="work-card liquid-glass glass-glint" data-categories="countertops">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="2"
+              aria-label="Inspect Kitchen Breakfast Bar Countertop photo"
+            >
+              <img
+                src="./assets/gallery/breakfast-bar.webp"
+                alt="Freshly refinished glossy white kitchen breakfast bar pass-through countertop"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work5Title">Breakfast Bar &amp; Pass-Through</h3>
+              <p class="work-desc" data-i18n="work5Desc">
+                Matching mirror-gloss spray finish across the serving bar and main kitchen counter for a cohesive, bright kitchen refresh.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="2">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="countertops"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Lightbox 3: Full Vanity Countertop & Integrated Sink -->
+          <article class="work-card liquid-glass glass-glint" data-categories="countertops sinks">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="3"
               aria-label="Inspect Vanity Countertop and Integrated Sink photo"
             >
               <img
@@ -625,7 +792,7 @@
                 Seamless vanity countertop, backsplash, and oval basin restored to a crisp, mirror-smooth porcelain look without removing cabinets.
               </p>
               <div class="work-actions">
-                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="1">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="3">
                   <span data-i18n="workInspectBtn">Inspect Finish</span>
                 </button>
                 <button
@@ -641,12 +808,60 @@
             </div>
           </article>
 
-          <!-- Real Job 4: Double-Basin Kitchen Sink -->
-          <article class="work-card liquid-glass glass-glint">
+          <!-- 7. Lightbox 4: Compact Vanity & Drop-In Sink -->
+          <article class="work-card liquid-glass glass-glint" data-categories="countertops sinks">
             <button
               type="button"
               class="work-photo-btn"
-              data-lightbox-index="2"
+              data-lightbox-index="4"
+              aria-label="Inspect Compact Vanity and Drop-In Sink photo"
+            >
+              <img
+                src="./assets/gallery/compact-vanity-sink.webp"
+                alt="Freshly refinished glossy white compact bathroom vanity top and drop-in oval sink"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work6Title">Compact Vanity &amp; Drop-In Sink</h3>
+              <p class="work-desc" data-i18n="work6Desc">
+                Clean white gloss finish uniting the countertop, backsplash, and oval drop-in sink for an instant guest-bath upgrade.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="4">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="countertops,sinks"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Lightbox 5: Double-Basin Kitchen Sink -->
+          <article class="work-card liquid-glass glass-glint" data-categories="sinks">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="5"
               aria-label="Inspect Double-Basin Kitchen Sink photo"
             >
               <img
@@ -674,12 +889,60 @@
                 Worn double-bowl kitchen sink restored to a bright, smooth, easy-to-clean glossy white porcelain finish right in place.
               </p>
               <div class="work-actions">
-                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="2">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="5">
                   <span data-i18n="workInspectBtn">Inspect Finish</span>
                 </button>
                 <button
                   type="button"
                   id="gallery-quote-kitchen-sink"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="sinks,fiberglass-porcelain"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Lightbox 6: Tile-In Vintage Porcelain Sink -->
+          <article class="work-card liquid-glass glass-glint" data-categories="sinks">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="6"
+              aria-label="Inspect Tile-In Porcelain Bathroom Sink photo"
+            >
+              <img
+                src="./assets/gallery/tile-in-porcelain-sink.webp"
+                alt="Freshly refinished glossy white tile-in porcelain bathroom sink set in vintage ceramic tile"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work7Title">Tile-In Porcelain Sink</h3>
+              <p class="work-desc" data-i18n="work7Desc">
+                Built-in vintage porcelain basin restored to bright mirror-gloss white while keeping the surrounding original tile intact.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="6">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
                   class="btn btn-primary btn-compact"
                   data-quote-services="sinks,fiberglass-porcelain"
                   data-quote-finish="white"
