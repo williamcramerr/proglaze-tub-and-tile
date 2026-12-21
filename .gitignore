@@ -1,0 +1,15 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment secrets (never commit)
+.env*
