@@ -1,0 +1,21 @@
+{
+  "name": "ProGlaze Tub & Tile",
+  "short_name": "ProGlaze",
+  "description": "Professional bath, tile, shower, sink & countertop spray refinishing. Call or text (915) 240-1612.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F9FA",
+  "theme_color": "#0D7377",
+  "icons": [
+    {
+      "src": "./assets/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

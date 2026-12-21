@@ -78,18 +78,24 @@ def build_qr_assets(url: str) -> None:
     draw.rounded_rectangle([28, 28, w - 28, h - 28], radius=64, fill=(244, 249, 250, 255), outline=(13, 115, 119, 255), width=10)
     draw.rounded_rectangle([46, 46, w - 46, h - 46], radius=50, outline=(50, 224, 196, 255), width=4)
 
-    # Top logo
+    # Top logo + ProGlaze wordmark (matches official OG preview styling)
     if LOGO_PATH.exists():
         logo = Image.open(LOGO_PATH).convert("RGBA")
-        scale = min(680 / logo.width, 320 / logo.height)
+        scale = min(460 / logo.width, 290 / logo.height)
         lw, lh = int(logo.width * scale), int(logo.height * scale)
         logo_resized = logo.resize((lw, lh), Image.Resampling.LANCZOS)
-        card.alpha_composite(logo_resized, ((w - lw) // 2, 92))
+        card.alpha_composite(logo_resized, ((w - lw) // 2, 74))
+
+    brand_font = load_font(62, bold=True)
+    brand_text = "ProGlaze Tub & Tile"
+    bb = draw.textbbox((0, 0), brand_text, font=brand_font)
+    draw.text(((w - (bb[2] - bb[0])) // 2, 378), brand_text, font=brand_font, fill=(13, 115, 119, 255))
+    draw.rectangle([w // 2 - 220, 456, w // 2 + 220, 463], fill=(50, 224, 196, 255))
 
     # Crisp white QR container card
-    qr_box_size = 940
+    qr_box_size = 860
     qr_x = (w - qr_box_size) // 2
-    qr_y = 450
+    qr_y = 510
     draw.rounded_rectangle(
         [qr_x - 24, qr_y - 24, qr_x + qr_box_size + 24, qr_y + qr_box_size + 24],
         radius=40,
@@ -110,9 +116,9 @@ def build_qr_assets(url: str) -> None:
     phone_line = "Call / Text (915) 240-1612"
 
     for text, font, y, color in (
-        (en_line, h1_font, 1455, (13, 115, 119, 255)),
-        (es_line, h2_font, 1532, (30, 41, 59, 255)),
-        (phone_line, phone_font, 1640, (6, 63, 66, 255)),
+        (en_line, h1_font, 1445, (13, 115, 119, 255)),
+        (es_line, h2_font, 1522, (30, 41, 59, 255)),
+        (phone_line, phone_font, 1635, (6, 63, 66, 255)),
     ):
         bbox = draw.textbbox((0, 0), text, font=font)
         tw = bbox[2] - bbox[0]
