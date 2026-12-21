@@ -87,6 +87,7 @@
       <nav class="header-nav-desktop" aria-label="Primary">
         <a href="#services" class="header-nav-link" data-i18n="navServices">Services</a>
         <a href="#why-refinish" class="header-nav-link" data-i18n="navWhy">Why Refinish</a>
+        <a href="#gallery" class="header-nav-link" data-i18n="navWork">Recent Work</a>
         <a href="#estimate" class="header-nav-link" data-i18n="navQuote">Free Quote</a>
       </nav>
 
@@ -428,57 +429,164 @@
     </section>
 
     <!-- ====================================================================
-         6. OPTIONAL BEFORE & AFTER GALLERY (Commented out until real job photos are ready)
-         HOW TO ENABLE:
-         1. Add real photos to ./assets/gallery/ (e.g. job-1-before.jpg & job-1-after.jpg).
-         2. Uncomment the <section id="gallery"> block directly below.
-         3. Liquid Glass card styling and EN/ES Before & After labels are ready to go!
+         6. REAL PROGLAZE WORK SHOWCASE (Enhanced Real Job Photos + Lightbox)
+         To add more jobs later, duplicate any <article class="work-card"> below
+         and add its entry to GALLERY_ITEMS in app.js.
          ==================================================================== -->
-    <!--
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+    <section class="photo-band section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="photo-bg" aria-hidden="true"></div>
+      <div class="photo-veil" aria-hidden="true"></div>
+
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <p class="section-eyebrow" data-i18n="galleryEyebrow">Recent Work</p>
           <h2 id="gallery-heading" class="section-title" data-i18n="galleryTitle">
-            Before &amp; After Transformations
+            Real ProGlaze Results
           </h2>
           <p class="section-desc" data-i18n="galleryDesc">
-            Real surfaces restored to a bright, clean finish.
+            Actual tubs, tile walls, countertops, and sinks restored to a bright, mirror-smooth gloss. Tap any photo to inspect up close.
           </p>
         </div>
 
-        <div class="gallery-grid">
-          <article class="gallery-pair liquid-glass">
-            <div class="gallery-photos">
-              <figure class="gallery-frame">
-                <img src="./assets/gallery/job-1-before.jpg" alt="Bathtub before refinishing" loading="lazy" />
-                <span class="gallery-tag" data-i18n="galleryBefore">Before</span>
-              </figure>
-              <figure class="gallery-frame">
-                <img src="./assets/gallery/job-1-after.jpg" alt="Bathtub after glossy refinishing" loading="lazy" />
-                <span class="gallery-tag is-after" data-i18n="galleryAfter">After</span>
-              </figure>
+        <div class="gallery-grid reveal">
+          <!-- Real Job 1: Tub & Tile Wall Surround -->
+          <article class="work-card liquid-glass glass-glint">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="0"
+              aria-label="Inspect Bathtub and Tile Wall Surround photo"
+            >
+              <img
+                src="./assets/gallery/tub-tile-surround.webp"
+                alt="Freshly refinished glossy white bathtub, ceramic tile shower surround, and built-in soap dish"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work1Title">Bathtub &amp; Tile Wall Surround</h3>
+              <p class="work-desc" data-i18n="work1Desc">
+                Full tub, ceramic tile walls, and built-in soap dish spray-refinished in bright, seamless high-gloss white.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="0">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
+                  id="gallery-quote-tub-tile"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="bathtubs,tile-walls"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
             </div>
-            <p class="gallery-caption" data-i18n="svcBathtubs">Bathtubs</p>
           </article>
 
-          <article class="gallery-pair liquid-glass">
-            <div class="gallery-photos">
-              <figure class="gallery-frame">
-                <img src="./assets/gallery/job-2-before.jpg" alt="Tile wall before refinishing" loading="lazy" />
-                <span class="gallery-tag" data-i18n="galleryBefore">Before</span>
-              </figure>
-              <figure class="gallery-frame">
-                <img src="./assets/gallery/job-2-after.jpg" alt="Tile wall after glossy refinishing" loading="lazy" />
-                <span class="gallery-tag is-after" data-i18n="galleryAfter">After</span>
-              </figure>
+          <!-- Real Job 2: Vanity Countertop & Integrated Sink -->
+          <article class="work-card liquid-glass glass-glint">
+            <button
+              type="button"
+              class="work-photo-btn"
+              data-lightbox-index="1"
+              aria-label="Inspect Vanity Countertop and Integrated Sink photo"
+            >
+              <img
+                src="./assets/gallery/vanity-countertop-sink.webp"
+                alt="Freshly refinished seamless white vanity countertop, backsplash, and integrated oval sink"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="work-badge" data-i18n="workBadgeGlossWhite">Finished Work · High-Gloss White</span>
+              <span class="work-zoom-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="work-body">
+              <h3 class="work-title" data-i18n="work2Title">Vanity Countertop &amp; Integrated Sink</h3>
+              <p class="work-desc" data-i18n="work2Desc">
+                Seamless vanity countertop, backsplash, and oval basin restored to a crisp, mirror-smooth porcelain look without removing cabinets.
+              </p>
+              <div class="work-actions">
+                <button type="button" class="btn btn-glass btn-compact" data-lightbox-index="1">
+                  <span data-i18n="workInspectBtn">Inspect Finish</span>
+                </button>
+                <button
+                  type="button"
+                  id="gallery-quote-vanity"
+                  class="btn btn-primary btn-compact"
+                  data-quote-services="countertops,sinks"
+                  data-quote-finish="white"
+                >
+                  <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+                </button>
+              </div>
             </div>
-            <p class="gallery-caption" data-i18n="svcTileWalls">Tile Walls</p>
           </article>
         </div>
       </div>
     </section>
-    -->
+
+    <!-- Liquid Glass Full-Screen Photo Lightbox -->
+    <div id="gallery-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-dialog">
+        <div class="lightbox-stage">
+          <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+
+          <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+
+          <img id="lightbox-img" src="./assets/gallery/tub-tile-surround.webp" alt="" />
+
+          <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-footer">
+          <div>
+            <h3 id="lightbox-title" class="lightbox-title">Bathtub &amp; Tile Wall Surround</h3>
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+          </div>
+          <button type="button" id="lightbox-quote-btn" class="btn btn-primary btn-compact">
+            <span data-i18n="workQuoteSimilarBtn">Quote Similar</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ====================================================================
          5. QUICK ESTIMATE STUDIO + LIVE SMS PREVIEW

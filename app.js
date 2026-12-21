@@ -199,6 +199,7 @@ const TRANSLATIONS = {
     // Nav
     navServices: 'Services',
     navWhy: 'Why Refinish',
+    navWork: 'Recent Work',
     navQuote: 'Free Quote',
     headerPhoneAria: 'Call ProGlaze Tub & Tile at (915) 240-1612',
 
@@ -244,12 +245,20 @@ const TRANSLATIONS = {
     compareTabRefinish: 'ProGlaze Refinishing',
     compareTabReplace: 'Full Replacement',
 
-    // Optional Before & After Gallery
+    // Real ProGlaze Work Showcase
     galleryEyebrow: 'Recent Work',
-    galleryTitle: 'Before & After Transformations',
-    galleryDesc: 'Real surfaces restored to a bright, clean finish.',
-    galleryBefore: 'Before',
-    galleryAfter: 'After',
+    galleryTitle: 'Real ProGlaze Results',
+    galleryDesc:
+      'Actual tubs, tile walls, countertops, and sinks restored to a bright, mirror-smooth gloss. Tap any photo to inspect up close.',
+    workBadgeGlossWhite: 'Finished Work · High-Gloss White',
+    work1Title: 'Bathtub & Tile Wall Surround',
+    work1Desc:
+      'Full tub, ceramic tile walls, and built-in soap dish spray-refinished in bright, seamless high-gloss white.',
+    work2Title: 'Vanity Countertop & Integrated Sink',
+    work2Desc:
+      'Seamless vanity countertop, backsplash, and oval basin restored to a crisp, mirror-smooth porcelain look without removing cabinets.',
+    workInspectBtn: 'Inspect Finish',
+    workQuoteSimilarBtn: 'Quote Similar',
 
     // Estimate Form + Live SMS Preview
     formEyebrow: 'Free Estimate',
@@ -312,6 +321,7 @@ const TRANSLATIONS = {
     // Nav
     navServices: 'Servicios',
     navWhy: 'Beneficios',
+    navWork: 'Trabajos',
     navQuote: 'Cotización',
     headerPhoneAria: 'Llamar a ProGlaze Tub & Tile al (915) 240-1612',
 
@@ -357,12 +367,20 @@ const TRANSLATIONS = {
     compareTabRefinish: 'Recubrimiento ProGlaze',
     compareTabReplace: 'Reemplazo Total',
 
-    // Optional Before & After Gallery
+    // Real ProGlaze Work Showcase
     galleryEyebrow: 'Trabajos Recientes',
-    galleryTitle: 'Antes y Después',
-    galleryDesc: 'Superficies reales restauradas con un acabado limpio y brillante.',
-    galleryBefore: 'Antes',
-    galleryAfter: 'Después',
+    galleryTitle: 'Resultados Reales ProGlaze',
+    galleryDesc:
+      'Tinas, azulejos, cubiertas y lavabos reales restaurados con brillo liso tipo espejo. Toca cualquier foto para verla de cerca.',
+    workBadgeGlossWhite: 'Trabajo Terminado · Blanco Brillante',
+    work1Title: 'Tina y Paredes de Azulejo',
+    work1Desc:
+      'Tina completa, paredes de azulejo y jabonera empotrada renovadas en blanco brillante uniforme.',
+    work2Title: 'Cubierta de Baño y Lavabo Integrado',
+    work2Desc:
+      'Cubierta, zoclo y lavabo ovalado renovados con acabado liso tipo porcelana sin quitar los muebles.',
+    workInspectBtn: 'Ver Acabado',
+    workQuoteSimilarBtn: 'Cotizar Algo Similar',
 
     // Estimate Form + Live SMS Preview
     formEyebrow: 'Presupuesto Gratis',
@@ -952,6 +970,116 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // vCard download
   document.getElementById('save-vcard-btn')?.addEventListener('click', downloadVCard);
+
+  // Real Work Gallery Lightbox & Quote Similar
+  const GALLERY_ITEMS = [
+    {
+      titleKey: 'work1Title',
+      descKey: 'work1Desc',
+      services: ['bathtubs', 'tile-walls'],
+      finish: 'white',
+    },
+    {
+      titleKey: 'work2Title',
+      descKey: 'work2Desc',
+      services: ['countertops', 'sinks'],
+      finish: 'white',
+    },
+  ];
+
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  let lightboxIndex = 0;
+
+  function applyQuotePreset(servicesList, finishId) {
+    servicesList.forEach((svc) => {
+      const cb = document.querySelector(`input[name="services"][value="${svc}"]`);
+      if (cb) cb.checked = true;
+    });
+    if (finishId && FINISH_SWATCHES[finishId]) {
+      activeFinishId = finishId;
+      renderFinishPreview();
+    } else {
+      updateLiveSmsPreview();
+    }
+    document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderLightboxSlide(index) {
+    lightboxIndex = (index + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+    const item = GALLERY_ITEMS[lightboxIndex];
+    const dict = TRANSLATIONS[currentLang];
+    const cardImg = document.querySelector(
+      `.work-photo-btn[data-lightbox-index="${lightboxIndex}"] img`
+    );
+    if (lightboxImg && cardImg) {
+      lightboxImg.src = cardImg.getAttribute('src') || '';
+      lightboxImg.alt = cardImg.getAttribute('alt') || dict[item.titleKey] || '';
+    }
+    if (lightboxTitle) lightboxTitle.textContent = dict[item.titleKey] || '';
+    if (lightboxCaption) lightboxCaption.textContent = dict[item.descKey] || '';
+  }
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    renderLightboxSlide(index);
+    lightbox.hidden = false;
+    requestAnimationFrame(() => lightbox.classList.add('is-open'));
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!lightbox.classList.contains('is-open')) lightbox.hidden = true;
+    }, 220);
+  }
+
+  document.querySelectorAll('[data-lightbox-index]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const idx = Number(trigger.getAttribute('data-lightbox-index') || '0');
+      openLightbox(idx);
+    });
+  });
+
+  document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-prev')?.addEventListener('click', () =>
+    renderLightboxSlide(lightboxIndex - 1)
+  );
+  document.getElementById('lightbox-next')?.addEventListener('click', () =>
+    renderLightboxSlide(lightboxIndex + 1)
+  );
+  document.getElementById('lightbox-quote-btn')?.addEventListener('click', () => {
+    const item = GALLERY_ITEMS[lightboxIndex];
+    closeLightbox();
+    if (item) applyQuotePreset(item.services, item.finish);
+  });
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') renderLightboxSlide(lightboxIndex - 1);
+    else if (e.key === 'ArrowRight') renderLightboxSlide(lightboxIndex + 1);
+  });
+
+  document.querySelectorAll('[data-quote-services]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const services = (btn.getAttribute('data-quote-services') || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const finish = btn.getAttribute('data-quote-finish') || 'white';
+      applyQuotePreset(services, finish);
+    });
+  });
 
   // Liquid Glass pointer sheen + scroll reveal
   setupLiquidGlint();
