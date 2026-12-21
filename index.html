@@ -113,7 +113,7 @@
       <nav class="header-nav-desktop" aria-label="Primary">
         <a href="#services" class="header-nav-link" data-i18n="navServices">Services</a>
         <a href="#why-refinish" class="header-nav-link" data-i18n="navWhy">Why Refinish</a>
-        <a href="#gallery" class="header-nav-link" data-i18n="navWork">Recent Work</a>
+        <!-- <a href="#gallery" class="header-nav-link" data-i18n="navWork">Recent Work</a> -->
         <a href="#estimate" class="header-nav-link" data-i18n="navQuote">Free Quote</a>
       </nav>
 
@@ -461,10 +461,11 @@
     </section>
 
     <!-- ====================================================================
-         6. REAL PROGLAZE WORK SHOWCASE (Enhanced Real Job Photos + Lightbox)
-         To add more jobs later, duplicate any <article class="work-card"> below
-         and add its entry to GALLERY_ITEMS in app.js.
+         6. REAL PROGLAZE WORK SHOWCASE (Temporarily paused inside <template>)
+         To re-enable, remove the <template id="gallery-temporarily-hidden"> wrapper
+         and uncomment the Recent Work link in the header navbar.
          ==================================================================== -->
+    <template id="gallery-temporarily-hidden">
     <section class="photo-band section gallery-section" id="gallery" aria-labelledby="gallery-heading">
       <div class="photo-bg" aria-hidden="true"></div>
       <div class="photo-veil" aria-hidden="true"></div>
@@ -993,6 +994,7 @@
         </div>
       </div>
     </div>
+    </template>
 
     <!-- ====================================================================
          5. QUICK ESTIMATE STUDIO + LIVE SMS PREVIEW
