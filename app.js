@@ -286,6 +286,25 @@ const TRANSLATIONS = {
     workInspectBtn: 'Inspect Finish',
     workQuoteSimilarBtn: 'Quote Similar',
 
+    // Coming Soon Gallery Showcase
+    comingEyebrow: 'Project Gallery',
+    comingTitle: 'Before & After Photos Coming Soon',
+    comingDesc:
+      'We are putting together fresh local before-and-after project photos. In the meantime, text us a photo of your surface for a quick free estimate.',
+    comingBadge: 'Coming Soon',
+    comingCard1Title: 'Bathtubs & Tile Walls',
+    comingCard1Desc:
+      'Real before-and-after tub and ceramic tile surround transformations coming soon.',
+    comingCard2Title: 'Showers & Cast Iron Tubs',
+    comingCard2Desc:
+      'Fresh fiberglass, porcelain, shower stall, and cast iron restoration photos on the way.',
+    comingCard3Title: 'Countertops & Sinks',
+    comingCard3Desc:
+      'Kitchen and bathroom vanity countertop and sink refinishing photos coming soon.',
+    comingBannerText:
+      'Want a fast estimate today? Text us a quick photo of your tub, tile, sink, or countertop.',
+    comingBannerBtn: 'Text Us a Photo',
+
     // Estimate Form + Live SMS Preview
     formEyebrow: 'Free Estimate',
     formTitle: 'Get a Quick Quote',
@@ -436,6 +455,25 @@ const TRANSLATIONS = {
       'Lavabo clásico de porcelana restaurado en blanco brillante tipo espejo sin dañar el azulejo original que lo rodea.',
     workInspectBtn: 'Ver Acabado',
     workQuoteSimilarBtn: 'Cotizar Algo Similar',
+
+    // Coming Soon Gallery Showcase
+    comingEyebrow: 'Galería de Trabajos',
+    comingTitle: 'Fotos de Antes y Después Muy Pronto',
+    comingDesc:
+      'Estamos preparando nuevas fotos locales de antes y después. Mientras tanto, mándanos una foto de tu superficie para cotizarte rápido y sin compromiso.',
+    comingBadge: 'Próximamente',
+    comingCard1Title: 'Tinas y Paredes de Azulejo',
+    comingCard1Desc:
+      'Fotos reales de antes y después en tinas y paredes de azulejo muy pronto.',
+    comingCard2Title: 'Regaderas y Hierro Fundido',
+    comingCard2Desc:
+      'Nuevas fotos de regaderas, fibra de vidrio, porcelana y tinas de hierro fundido en camino.',
+    comingCard3Title: 'Cubiertas, Lavabos y Tarjas',
+    comingCard3Desc:
+      'Galería de cubiertas de cocina y baño, lavabos y tarjas próximamente.',
+    comingBannerText:
+      '¿Quieres un presupuesto rápido hoy mismo? Mándanos una foto de tu tina, azulejo, lavabo o cubierta.',
+    comingBannerBtn: 'Mandar Foto por Mensaje',
 
     // Estimate Form + Live SMS Preview
     formEyebrow: 'Presupuesto Gratis',
