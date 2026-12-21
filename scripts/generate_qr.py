@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "assets" / "qr"
 LOGO_PATH = ROOT / "ProGlaze_Oval_Logo_HighRes.png"
-DEFAULT_URL = "https://williamcramerr.github.io/proglaze-tub-and-tile/"
+DEFAULT_URL = "https://proglaze-tub-and-tile.vercel.app/"
 
 
 def load_font(size: int, bold: bool = False):

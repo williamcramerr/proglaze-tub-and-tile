@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://williamcramerr.github.io/proglaze-tub-and-tile/sitemap.xml
+Sitemap: https://proglaze-tub-and-tile.vercel.app/sitemap.xml

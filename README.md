@@ -78,10 +78,11 @@ const FORM_CONFIG = {
 
 ## Live Site & Free Hosting
 
-- **Live URL (GitHub Pages):** https://williamcramerr.github.io/proglaze-tub-and-tile/
-- **Vercel / Cloudflare Pages / Netlify:** Import `williamcramerr/proglaze-tub-and-tile` directly with **no build command** and output directory `/` (root). A ready-to-use `vercel.json` is included with immutable caching headers for `/assets/*`.
+- **Live URL (Vercel):** https://proglaze-tub-and-tile.vercel.app/
+- **GitHub Pages Mirror:** https://williamcramerr.github.io/proglaze-tub-and-tile/
+- **Vercel / Cloudflare Pages / Netlify:** Connected to `williamcramerr/proglaze-tub-and-tile` with **no build command** and output directory `/` (root). `vercel.json` configures `cleanUrls` and immutable caching headers for `/assets/*`.
 
-> **Moving to a custom domain later?** Replace `https://williamcramerr.github.io/proglaze-tub-and-tile/` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, and `sitemap.xml`, then regenerate your QR codes with one command:
+> **Moving to a custom domain later?** Replace `https://proglaze-tub-and-tile.vercel.app/` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, and `sitemap.xml`, then regenerate your QR codes with one command:
 >
 > ```bash
 > python3 scripts/generate_qr.py https://your-custom-domain.com
