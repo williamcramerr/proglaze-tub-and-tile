@@ -75,7 +75,7 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Tinas',
-      desc: 'Devuelve a tinas opacas, manchadas o desgastadas un acabado brillante tipo espejo en su mismo lugar, sin demolición ni plomería.',
+      desc: 'Devuelve el brillo tipo espejo a tinas opacas, manchadas o amarillentas en su mismo lugar, sin demolición ni cambios de plomería.',
       tags: ['Acabado Espejo', 'Cubre Manchas y Desgaste', 'Sin Demolición'],
     },
   },
@@ -87,7 +87,7 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Lavabos',
-      desc: 'Renueva lavabos desgastados u opacos con un recubrimiento liso y brillante que facilita la limpieza diaria.',
+      desc: 'Renueva lavabos desgastados u opacos con un esmaltado liso y brillante que se limpia muy fácil todos los días.',
       tags: ['Esmalte Liso', 'Fácil de Limpiar', 'Brillo Renovado'],
     },
   },
@@ -99,7 +99,7 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Paredes de Azulejo',
-      desc: 'Transforma azulejos viejos o descoloridos y sella las boquillas para lograr paredes limpias, uniformes y modernas.',
+      desc: 'Renueva azulejos viejos o manchados y sella las boquillas para lograr paredes limpias, uniformes y modernas.',
       tags: ['Sella Boquillas', 'Actualiza Colores', 'Brillo Uniforme'],
     },
   },
@@ -111,7 +111,7 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Regaderas',
-      desc: 'Renueva pisos, cabinas y paredes de regadera con un acabado brillante y limpio sin necesidad de remodelar todo el baño.',
+      desc: 'Renueva pisos, cabinas y paredes de regadera con un acabado brillante y limpio sin tener que remodelar todo el baño.',
       tags: ['Cabinas y Pisos', 'Acabado Brillante', 'Sin Escombro'],
     },
   },
@@ -123,8 +123,8 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Cubiertas',
-      desc: 'Renueva cubiertas de baño o cocina en tono sólido o efecto granito sin quitar tus muebles actuales.',
-      tags: ['Sólido o Efecto Granito', 'Baño y Cocina', 'Conserva tus Muebles'],
+      desc: 'Renueva cubiertas de baño o cocina en tono sólido o efecto granito sin quitar tus gabinetes actuales.',
+      tags: ['Sólido o Efecto Granito', 'Baño y Cocina', 'Conserva tus Gabinetes'],
     },
   },
   'fiberglass-porcelain': {
@@ -135,7 +135,7 @@ const SERVICE_SPOTLIGHT = {
     },
     es: {
       title: 'Fibra de Vidrio y Porcelana',
-      desc: 'Recubrimiento profesional formulado tanto para unidades de fibra de vidrio como para piezas clásicas de porcelana.',
+      desc: 'Esmaltado profesional en spray formulado tanto para unidades de fibra de vidrio como para superficies clásicas de porcelana.',
       tags: ['Fibra de Vidrio', 'Porcelana Esmaltada', 'Gran Adherencia'],
     },
   },
@@ -166,8 +166,8 @@ const COMPARE_DATA = {
     ],
     es: [
       { label: 'Ahorro Real', value: 'Gran ahorro frente a reemplazar', pct: 92 },
-      { label: 'Sin Escombro ni Polvo', value: 'Cero demolición ni obras pesadas', pct: 95 },
-      { label: 'Rapidez', value: 'Entrega rápida y menos espera', pct: 90 },
+      { label: 'Limpio y Sin Escombro', value: 'Sin demolición ni tiradero', pct: 95 },
+      { label: 'Rapidez', value: 'Trabajo rápido y menos espera', pct: 90 },
       { label: 'Acabado Final', value: 'Brillo liso tipo fábrica', pct: 96 },
     ],
   },
@@ -179,10 +179,10 @@ const COMPARE_DATA = {
       { label: 'Surface Finish', value: 'New fixture requires full reinstall', pct: 72 },
     ],
     es: [
-      { label: 'Ahorro Real', value: 'Alto costo de piezas, plomería y mano de obra', pct: 26 },
-      { label: 'Sin Escombro ni Polvo', value: 'Demolición, polvo y escombro pesado', pct: 20 },
+      { label: 'Ahorro Real', value: 'Alto costo en materiales, plomería y obra', pct: 26 },
+      { label: 'Limpio y Sin Escombro', value: 'Demolición, polvo y mucho escombro', pct: 20 },
       { label: 'Rapidez', value: 'Varios días o semanas de remodelación', pct: 24 },
-      { label: 'Acabado Final', value: 'Requiere reinstalación completa', pct: 72 },
+      { label: 'Acabado Final', value: 'Requiere instalación completa desde cero', pct: 72 },
     ],
   },
 };
@@ -317,9 +317,9 @@ const TRANSLATIONS = {
   },
 
   es: {
-    pageTitle: 'ProGlaze Tub & Tile | Recubrimiento de Tinas, Azulejos y Cubiertas',
+    pageTitle: 'ProGlaze Tub & Tile | Esmaltado de Tinas, Azulejos y Cubiertas',
     pageDescription:
-      'Recubrimiento profesional para tinas, lavabos, paredes de azulejo, regaderas, cubiertas, fibra de vidrio, porcelana y tinas de hierro fundido. Llama o envía mensaje al (915) 240-1612.',
+      'Esmaltado profesional en spray para tinas, lavabos, paredes de azulejo, regaderas, cubiertas, fibra de vidrio, porcelana y tinas de hierro fundido en El Paso y alrededores. Llama o manda mensaje al (915) 240-1612.',
 
     // Nav
     navServices: 'Servicios',
@@ -331,7 +331,7 @@ const TRANSLATIONS = {
     // Hero
     heroTitle: 'Deja tus Tinas, Azulejos y Cubiertas Como Nuevos',
     heroSubtitle:
-      'Recubrimiento profesional en spray que devuelve un acabado brillante tipo fábrica, sin el costo ni el desorden de reemplazar.',
+      'Esmaltado profesional en spray que devuelve un acabado brillante tipo fábrica, sin el costo ni el tiradero de reemplazar.',
     ctaCall: 'Llamar Ahora',
     ctaText: 'Enviar Mensaje',
     heroMetaEstimate: 'Presupuestos Gratis',
@@ -349,75 +349,75 @@ const TRANSLATIONS = {
     svcFiberglassPorcelain: 'Fibra de Vidrio y Porcelana',
     svcCastIron: 'Tinas de Hierro Fundido',
     studioEyebrow: 'Estudio Interactivo de Acabados',
-    studioFinishLabel: 'Ver Acabado:',
+    studioFinishLabel: 'Prueba el acabado:',
     studioSheenTag: 'Brillo Tipo Fábrica',
     studioAddBtn: 'Agregar a mi Cotización',
 
     // Why Refinish + Interactive Comparison
-    whyEyebrow: '¿Por Qué Recubrir?',
+    whyEyebrow: '¿Por Qué Esmaltar?',
     whyTitle: 'Un Acabado Brillante sin Remodelar',
     whyDesc: 'Renueva superficies desgastadas, opacas o pasadas de moda de forma rápida y limpia.',
     whyPoint1Title: 'Ahorra Frente a un Reemplazo Total',
     whyPoint1Body:
-      'Conserva tus piezas actuales y evita demolición, trabajos de plomería y altos costos de reemplazo.',
+      'Conserva tu tina y azulejos actuales y evita demolición, trabajos de plomería y altos costos de reemplazo.',
     whyPoint2Title: 'Trabajo Rápido y Acabado Brillante',
     whyPoint2Body:
       'Aplicación profesional en spray que deja una superficie lisa y brillante tipo fábrica sin semanas de obra.',
     whyPoint3Title: 'Funciona en Múltiples Superficies',
     whyPoint3Body:
       'Ideal para renovar porcelana, fibra de vidrio, hierro fundido, paredes de azulejo, regaderas, lavabos y cubiertas.',
-    compareHeading: 'Compara Recubrimiento vs. Reemplazo',
-    compareTabRefinish: 'Recubrimiento ProGlaze',
+    compareHeading: 'Compara Esmaltado vs. Reemplazo',
+    compareTabRefinish: 'Esmaltado ProGlaze',
     compareTabReplace: 'Reemplazo Total',
 
     // Real ProGlaze Work Showcase
     galleryEyebrow: 'Trabajos Recientes',
     galleryTitle: 'Resultados Reales ProGlaze',
     galleryDesc:
-      'Tinas, azulejos, cubiertas y lavabos reales restaurados con brillo liso tipo espejo. Toca cualquier foto para verla de cerca.',
+      'Tinas, azulejos, cubiertas y lavabos reales renovados con brillo liso tipo espejo. Toca cualquier foto para verla de cerca.',
     workBadgeGlossWhite: 'Trabajo Terminado · Blanco Brillante',
     work1Title: 'Tina y Paredes de Azulejo',
     work1Desc:
       'Tina completa, paredes de azulejo y jabonera empotrada renovadas en blanco brillante uniforme.',
     work2Title: 'Cubierta de Baño y Lavabo Integrado',
     work2Desc:
-      'Cubierta, zoclo y lavabo ovalado renovados con acabado liso tipo porcelana sin quitar los muebles.',
+      'Cubierta, zoclo y lavabo ovalado renovados con acabado liso tipo porcelana sin quitar tus gabinetes.',
     workInspectBtn: 'Ver Acabado',
     workQuoteSimilarBtn: 'Cotizar Algo Similar',
 
     // Estimate Form + Live SMS Preview
     formEyebrow: 'Presupuesto Gratis',
-    formTitle: 'Solicita tu Cotización Rápida',
-    formDesc: 'Selecciona tus superficies y mira tu mensaje listo en vivo antes de enviarlo.',
+    formTitle: 'Pide tu Cotización Rápida',
+    formDesc: 'Elige tus superficies y ve tu mensaje listo en vivo antes de enviarlo.',
     labelName: 'Nombre',
     placeholderName: 'Tu nombre completo',
     labelPhone: 'Teléfono',
     placeholderPhone: '(915) 555-0199',
     labelServices: 'Servicio que Necesitas',
     labelDetails: 'Detalles Breves',
-    placeholderDetails: 'Cuéntanos sobre la superficie (color, desgaste, o mejor hora para contactarte)...',
-    btnSubmitSms: 'Enviar Cotización por Mensaje',
+    placeholderDetails: 'Cuéntanos sobre la superficie (color, desgaste o mejor horario para contactarte)...',
+    btnSubmitSms: 'Mandar Cotización por Mensaje',
     btnSubmitEndpoint: 'Enviar Solicitud de Cotización',
     formHelperSms:
-      'Abre tu app de mensajes con el texto listo para el (915) 240-1612. Puedes adjuntar una foto antes de enviar.',
+      'Abre tu app de mensajes con el texto listo para el (915) 240-1612. Puedes adjuntar una foto antes de enviarlo.',
     formHelperEndpoint: 'Revisaremos tu solicitud y te contactaremos muy pronto.',
-    smsPreviewPill: 'Vista Previa SMS',
-    smsPreviewTip: 'Consejo: Cuando se abra tu app de mensajes, puedes adjuntar una foto rápida de tu tina, azulejo o cubierta.',
+    smsPreviewPill: 'Vista Previa',
+    smsPreviewTip: 'Tip: Cuando se abra tu app de mensajes, puedes adjuntar una foto rápida de tu tina, azulejo o cubierta.',
 
     // Validation & Feedback
-    errMissingFields: 'Por favor ingresa tu nombre y número de teléfono para enviarte tu cotización.',
+    errMissingFields: 'Por favor escribe tu nombre y teléfono para mandarte tu presupuesto.',
     smsReadyTitle: '¡Tu mensaje está listo!',
     smsReadyBody:
-      'Si tu app de mensajes no se abrió automáticamente, toca "Abrir Mensajes" o copia el mensaje y envíalo al (915) 240-1612.',
+      'Si tu app de mensajes no se abrió automáticamente, toca "Abrir Mensajes" o copia el texto y mándalo al (915) 240-1612.',
     btnOpenSms: 'Abrir Mensajes',
     btnCopyMsg: 'Copiar Mensaje',
     btnCopied: '¡Copiado!',
     endpointSending: 'Enviando solicitud...',
     endpointSuccessTitle: '¡Recibimos tu solicitud!',
     endpointSuccessBody:
-      '¡Gracias! Te contactaremos muy pronto. ¿Prefieres atención inmediata? Llama o envía mensaje al (915) 240-1612.',
+      '¡Gracias! Te contactamos muy pronto. ¿Prefieres atención inmediata? Llama o manda mensaje al (915) 240-1612.',
     endpointErrorTitle: 'No se pudo enviar en este momento',
-    endpointErrorBody: 'Por favor llámanos o envíanos mensaje directo al (915) 240-1612 para atenderte de inmediato.',
+    endpointErrorBody: 'Por favor llámanos o mándanos mensaje directo al (915) 240-1612 para atenderte de inmediato.',
 
     // SMS template labels
     smsGreeting: 'Hola ProGlaze Tub & Tile, me gustaría un presupuesto gratis:',
@@ -426,12 +426,12 @@ const TRANSLATIONS = {
     smsLabelServices: 'Servicio(s)',
     smsLabelFinish: 'Acabado de Interés',
     smsLabelDetails: 'Detalles',
-    smsServiceFallback: 'Consulta general de recubrimiento',
+    smsServiceFallback: 'Consulta general de esmaltado',
     smsPlaceholderName: '[Tu Nombre]',
     smsPlaceholderPhone: '[Tu Teléfono]',
 
     // Footer & vCard
-    footerArea: 'Sirviendo a El Paso y Alrededores · Presupuestos Gratis',
+    footerArea: 'Atendemos en El Paso y alrededores · Presupuestos gratis',
     footerSaveContact: 'Guardar Contacto (vCard)',
     footerSavedFeedback: '¡Contacto descargado!',
     footerCopyright: 'ProGlaze Tub & Tile. Todos los derechos reservados.',
@@ -440,7 +440,7 @@ const TRANSLATIONS = {
 
     // Sticky Mobile Dock
     stickyCall: 'Llamar (915) 240-1612',
-    stickyText: 'Enviar Texto',
+    stickyText: 'Mensaje',
   },
 };
 
